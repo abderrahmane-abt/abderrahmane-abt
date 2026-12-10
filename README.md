@@ -9,7 +9,7 @@
 
 ---
 
-## 🎨 The Creative Stack
+## The Creative Stack
 
 <div align="center">
 
@@ -24,11 +24,11 @@
 
 ---
 
-## 🚀 What I Build
+## What I Build
 
 <div align="center">
 
-| 🤖 AI & Full-Stack | 📱 Mobile & Desktop | 🎮 3D & Creative |
+| AI & Full-Stack | Mobile & Desktop | 3D & Creative |
 |:---:|:---:|:---:|
 | <img src="assets/cardioguard.png" width="48"/><br/>**CardioGuard** ⭐<br/>*React · FastAPI · 4 ML Models · 3D*<br/>Cardiovascular risk & medical decision support<br/>[→ Repo](https://github.com/abderrahmane-abt/CardioGuard) | <img src="assets/forjavip.png" width="48"/><br/>**ForjaVIP** ⭐<br/>*Python · Cinema Player · HLS*<br/>HD streaming & offline media library<br/>[→ Repo](https://github.com/abderrahmane-abt/ForjaVIP) | <img src="assets/shirt3d.png" width="48"/><br/>**3D_Shirt_Configurator** ⭐<br/>*Three.js · JavaScript*<br/>Interactive 3D browser configurator<br/>[→ Repo](https://github.com/abderrahmane-abt/3D_Shirt_Configurator) |
 | <img src="assets/plantdisease.png" width="48"/><br/>**PlantDiseaseDetectionAi**<br/>*Python · Flask · CNN + SVM*<br/>Live web plant diagnosis<br/>[→ Repo](https://github.com/abderrahmane-abt/PlantDiseaseDetectionAi) | <img src="assets/televault.png" width="48"/><br/>**TeleVault**<br/>*Java · Telegram API*<br/>Telegram as unlimited cloud storage<br/>[→ Repo](https://github.com/abderrahmane-abt/TeleVault) | <img src="assets/luxtorch.png" width="48"/><br/>**LuxTorch**<br/>*Java · Android Sensor API*<br/>Ambient-light smart flashlight<br/>[→ Repo](https://github.com/abderrahmane-abt/LuxTorch) |
@@ -37,7 +37,7 @@
 
 ---
 
-## 📊 GitHub Stats
+## GitHub Stats
 
 <div align="center">
 
@@ -53,10 +53,10 @@
 
 ---
 
-## 🌱 Currently
+## Currently
 
 ```text
-🌐 Building:   3D Integration in Websites (Three.js + React + Blender)
-🧠 Exploring:  AI / ML / DL & Model Fine-Tuning
-📱 Crafting:   Cross-platform Mobile & Full-Stack Web Apps
+Building:   3D Integration in Websites (Three.js + React + Blender)
+Exploring:  AI / ML / DL & Model Fine-Tuning
+Crafting:   Cross-platform Mobile & Full-Stack Web Apps
 ```
