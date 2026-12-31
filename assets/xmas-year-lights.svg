@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="198" viewBox="0 0 1200 198" role="img" aria-labelledby="lightsTitle">
-  <title id="lightsTitle">The Year, One Light a Week</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="174" viewBox="0 0 1200 174" role="img" aria-labelledby="lightsTitle">
+  <title id="lightsTitle">Weekly Activity</title>
   <defs>
     <linearGradient id="lBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#050a18"/>
       <stop offset="100%" stop-color="#091529"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="198" rx="22" fill="url(#lBg)"/>
-  <rect x="1" y="1" width="1198" height="196" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="174" rx="22" fill="url(#lBg)"/>
+  <rect x="1" y="1" width="1198" height="172" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="58" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800" letter-spacing="1.6">THE YEAR, ONE LIGHT A WEEK</text>
-  <text x="1142" y="36" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Active weeks: 45/53 · Peak week: 257 contribs</text>
+  <text x="58" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800" letter-spacing="1.6">WEEKLY ACTIVITY</text>
+  <text x="1142" y="36" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">45/53 active weeks · 257 peak</text>
 
   <polyline points="62.0,78.0 82.7,80.4 103.4,82.6 124.1,84.6 144.8,86.2 165.5,87.4 186.2,87.9 206.8,87.9 227.5,87.4 248.2,86.2 268.9,84.6 289.6,82.6 310.3,80.4 331.0,78.0 351.7,80.4 372.4,82.6 393.1,84.6 413.8,86.2 434.5,87.4 455.2,87.9 475.8,87.9 496.5,87.4 517.2,86.2 537.9,84.6 558.6,82.6 579.3,80.4 600.0,78.0 620.7,80.4 641.4,82.6 662.1,84.6 682.8,86.2 703.5,87.4 724.2,87.9 744.8,87.9 765.5,87.4 786.2,86.2 806.9,84.6 827.6,82.6 848.3,80.4 869.0,78.0 889.7,80.4 910.4,82.6 931.1,84.6 951.8,86.2 972.5,87.4 993.2,87.9 1013.8,87.9 1034.5,87.4 1055.2,86.2 1075.9,84.6 1096.6,82.6 1117.3,80.4 1138.0,78.0" fill="none" stroke="#1e3a2f" stroke-width="2.4"/>
   <g>
@@ -280,6 +280,4 @@
             fill="#34d399" opacity="0.68" stroke="#e2e8f0" stroke-opacity="0.25" stroke-width="0.7"/>
     </g>
   <text x="97.9" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">JAN</text><text x="187.5" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">FEB</text><text x="277.2" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">MAR</text><text x="366.9" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">APR</text><text x="456.5" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">MAY</text><text x="546.2" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">JUN</text><text x="635.9" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">JUL</text><text x="725.5" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">AUG</text><text x="815.2" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">SEP</text><text x="904.9" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">OCT</text><text x="994.5" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">NOV</text><text x="1084.2" y="154" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">DEC</text>
-
-  <text x="600" y="180" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Each C9 bulb represents one week of real GitHub activity · Brighter halo indicates higher weekly commits</text>
 </svg>

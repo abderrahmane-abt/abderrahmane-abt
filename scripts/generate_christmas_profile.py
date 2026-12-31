@@ -369,10 +369,8 @@ def build_hero_svg(stats: dict) -> str:
   <circle cx="159" cy="83" r="4.2" fill="#e11d48"/>
   <circle cx="148" cy="85" r="4" fill="#10b981"/>
 
-  <rect x="182" y="76" width="246" height="28" rx="14" fill="#091e2c" stroke="#10b981" stroke-opacity="0.55"/>
-  <text x="305" y="94" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">WINTER EDITION // 2026</text>
-  <text x="184" y="128" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">@abderrahmane-abt · Moorix101</text>
-  <text x="184" y="150" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">Morocco · Open Source Builder</text>
+  <text x="182" y="108" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">@abderrahmane-abt</text>
+  <text x="182" y="132" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Morocco</text>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <text x="64" y="218" fill="#f8fafc" font-size="44" font-weight="800" letter-spacing="-0.5">Abderrahmane</text>
@@ -399,8 +397,6 @@ def build_hero_svg(stats: dict) -> str:
     <text x="406" y="438"><tspan fill="#fda4af" font-weight="700">{stats["active_days"]}</tspan><tspan fill="#94a3b8"> active days</tspan></text>
   </g>
 
-  <text x="64" y="492" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="0.8">SELF-HOSTED HOLIDAY PROFILE · LIVE DATA SYNC ({escape(stats["updated_date"].upper())})</text>
-
   <!-- Right Column: The Lit Commit Tree -->
   <!-- Tree Trunk & Base -->
   <rect x="850" y="420" width="40" height="54" rx="6" fill="#5c3a21" stroke="#78350f" stroke-width="1.5"/>
@@ -425,8 +421,6 @@ def build_hero_svg(stats: dict) -> str:
     <polygon points="0,-24 5.5,-6.5 24,0 5.5,6.5 0,24 -5.5,6.5 -24,0 -5.5,-6.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/>
     <polygon points="0,-13 3.5,-3.5 13,0 3.5,3.5 0,13 -3.5,3.5 -13,0 -3.5,-3.5" fill="#ffffff" opacity="0.85"/>
   </g>
-
-  <text x="870" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="2">THE COMMIT TREE · WRITTEN IN REPOSITORIES</text>
 </svg>
 '''
 
@@ -506,8 +500,7 @@ def build_ornaments_svg(stats: dict) -> str:
       <circle cx="{cx}" cy="{cy}" r="65" fill="none" stroke="{b["ring"]}" stroke-opacity="0.18" stroke-width="2">
         <animate attributeName="stroke-opacity" values="0.12;0.38;0.12" dur="{dur:.1f}s" repeatCount="indefinite"/>
       </circle>
-      <text x="{cx}" y="{cy + 2}" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="800">{escape(b["val"])}</text>
-      <text x="{cx}" y="{cy + 22}" text-anchor="middle" fill="#e2e8f0" opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1">{escape(b["sub"])}</text>
+      <text x="{cx}" y="{cy + 8}" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">{escape(b["val"])}</text>
       <text x="{cx}" y="216" text-anchor="middle" fill="{b["ring"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1.6">{escape(b["label"])}</text>
     </g>'''
         )
@@ -536,8 +529,8 @@ def build_ornaments_svg(stats: dict) -> str:
 '''
 
 
-def build_section_title_svg(title: str, subtitle: str) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="{escape(title)}">
+def build_section_title_svg(title: str) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="68" viewBox="0 0 1200 68" role="img" aria-label="{escape(title)}">
   <defs>
     <linearGradient id="secBg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#050a18"/>
@@ -552,16 +545,15 @@ def build_section_title_svg(title: str, subtitle: str) -> str:
       <stop offset="100%" stop-color="#050a18"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="84" rx="18" fill="url(#secBg)"/>
-  <rect x="1" y="1" width="1198" height="82" rx="17" fill="none" stroke="#1e293b" stroke-width="1.4"/>
-  <line x1="90" y1="42" x2="360" y2="42" stroke="url(#secLine)" stroke-width="2" opacity="0.75"/>
-  <line x1="840" y1="42" x2="1110" y2="42" stroke="url(#secLine)" stroke-width="2" opacity="0.75"/>
-  <circle cx="378" cy="42" r="4.5" fill="#e11d48"/>
-  <circle cx="392" cy="42" r="3.5" fill="#fbbf24"/>
-  <circle cx="822" cy="42" r="4.5" fill="#10b981"/>
-  <circle cx="808" cy="42" r="3.5" fill="#fbbf24"/>
-  <text x="600" y="39" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" letter-spacing="3">{escape(title)}</text>
-  <text x="600" y="62" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.6">{escape(subtitle)}</text>
+  <rect width="1200" height="68" rx="18" fill="url(#secBg)"/>
+  <rect x="1" y="1" width="1198" height="66" rx="17" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="90" y1="34" x2="390" y2="34" stroke="url(#secLine)" stroke-width="2" opacity="0.75"/>
+  <line x1="810" y1="34" x2="1110" y2="34" stroke="url(#secLine)" stroke-width="2" opacity="0.75"/>
+  <circle cx="408" cy="34" r="4" fill="#e11d48"/>
+  <circle cx="422" cy="34" r="3" fill="#fbbf24"/>
+  <circle cx="792" cy="34" r="4" fill="#10b981"/>
+  <circle cx="778" cy="34" r="3" fill="#fbbf24"/>
+  <text x="600" y="40" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="800" letter-spacing="3">{escape(title)}</text>
 </svg>
 '''
 
@@ -621,8 +613,7 @@ def build_gift_card_svg(idx: int, gift: dict) -> str:
 
   {icon_svg}
 
-  <text x="104" y="47" fill="{gift["accent"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.5">GIFT 0{idx + 1} // {escape(gift["category"])}</text>
-  <text x="104" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="800">{escape(gift["title"])}</text>
+  <text x="104" y="65" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="800">{escape(gift["title"])}</text>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#cbd5e1" font-size="14">
     <text x="26" y="122">{escape(gift["line1"])}</text>
@@ -683,7 +674,7 @@ def build_stockings_svg() -> str:
   <rect width="1200" height="238" rx="22" fill="url(#stkBg)"/>
   <rect x="1" y="1" width="1198" height="236" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="600" y="25" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">ON THE MANTEL · LANGUAGES &amp; CREATIVE ARSENAL</text>
+  <text x="600" y="25" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2.5">TECH STACK</text>
   <rect x="38" y="36" width="1124" height="12" rx="6" fill="url(#mantel)" stroke="#92400e" stroke-width="1"/>
 
   {"".join(nodes)}
@@ -747,25 +738,23 @@ def build_year_lights_svg(stats: dict) -> str:
         )
 
     polyline = " ".join(wire_pts)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="198" viewBox="0 0 1200 198" role="img" aria-labelledby="lightsTitle">
-  <title id="lightsTitle">The Year, One Light a Week</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="174" viewBox="0 0 1200 174" role="img" aria-labelledby="lightsTitle">
+  <title id="lightsTitle">Weekly Activity</title>
   <defs>
     <linearGradient id="lBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#050a18"/>
       <stop offset="100%" stop-color="#091529"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="198" rx="22" fill="url(#lBg)"/>
-  <rect x="1" y="1" width="1198" height="196" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="174" rx="22" fill="url(#lBg)"/>
+  <rect x="1" y="1" width="1198" height="172" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="58" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800" letter-spacing="1.6">THE YEAR, ONE LIGHT A WEEK</text>
-  <text x="1142" y="36" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Active weeks: {active_weeks}/53 · Peak week: {max_week} contribs</text>
+  <text x="58" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800" letter-spacing="1.6">WEEKLY ACTIVITY</text>
+  <text x="1142" y="36" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">{active_weeks}/53 active weeks · {max_week} peak</text>
 
   <polyline points="{polyline}" fill="none" stroke="#1e3a2f" stroke-width="2.4"/>
   {"".join(bulbs)}
   {"".join(month_labels)}
-
-  <text x="600" y="180" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Each C9 bulb represents one week of real GitHub activity · Brighter halo indicates higher weekly commits</text>
 </svg>
 '''
 
@@ -789,8 +778,8 @@ def build_tag_svg(title: str, sub: str, accent: str) -> str:
 
 
 def build_bye_svg() -> str:
-    return '''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" role="img" aria-labelledby="byeTitle">
-  <title id="byeTitle">Happy Holidays and Thanks for Visiting</title>
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-labelledby="byeTitle">
+  <title id="byeTitle">Abderrahmane Aboutalib</title>
   <defs>
     <linearGradient id="byeBg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#050a18"/>
@@ -803,16 +792,15 @@ def build_bye_svg() -> str:
       <stop offset="100%" stop-color="#e11d48"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="118" rx="22" fill="url(#byeBg)"/>
-  <rect x="1" y="1" width="1198" height="116" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="96" rx="20" fill="url(#byeBg)"/>
+  <rect x="1" y="1" width="1198" height="94" rx="19" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <path d="M55 58 H 255 l 18 -18 l 26 36 l 18 -18 H 1145" fill="none" stroke="url(#pulseLine)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200">
+  <path d="M55 48 H 305 l 16 -16 l 22 32 l 16 -16 H 1145" fill="none" stroke="url(#pulseLine)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200">
     <animate attributeName="stroke-dashoffset" values="1200;0;0" keyTimes="0;0.65;1" dur="4.2s" repeatCount="indefinite"/>
   </path>
 
-  <rect x="275" y="22" width="650" height="74" rx="16" fill="#071326" stroke="#1e293b" stroke-width="1"/>
-  <text x="600" y="54" text-anchor="middle" fill="#fef08a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17.5" font-weight="800" letter-spacing="2">HAPPY HOLIDAYS · THANKS FOR VISITING</text>
-  <text x="600" y="79" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2">ABDERRAHMANE ABOUTALIB · 100% SELF-HOSTED OPEN SVG SUITE</text>
+  <rect x="330" y="22" width="540" height="52" rx="14" fill="#071326" stroke="#1e293b" stroke-width="1"/>
+  <text x="600" y="53" text-anchor="middle" fill="#fef08a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15.5" font-weight="800" letter-spacing="2">HAPPY HOLIDAYS · ABDERRAHMANE ABOUTALIB</text>
 </svg>
 '''
 
@@ -824,7 +812,7 @@ def main() -> None:
     (ASSETS_DIR / "xmas-tree-hero.svg").write_text(build_hero_svg(stats), encoding="utf-8")
     (ASSETS_DIR / "xmas-ornaments.svg").write_text(build_ornaments_svg(stats), encoding="utf-8")
     (ASSETS_DIR / "xmas-under-tree.svg").write_text(
-        build_section_title_svg("UNDER THE TREE", "FEATURED OPEN-SOURCE PROJECTS"),
+        build_section_title_svg("FEATURED PROJECTS"),
         encoding="utf-8",
     )
     for idx, gift in enumerate(FEATURED_GIFTS):
@@ -834,15 +822,15 @@ def main() -> None:
     (ASSETS_DIR / "xmas-year-lights.svg").write_text(build_year_lights_svg(stats), encoding="utf-8")
 
     (ASSETS_DIR / "xmas-tag-github.svg").write_text(
-        build_tag_svg("GITHUB REPOS", "@abderrahmane-abt", "#34d399"),
+        build_tag_svg("GITHUB", "@abderrahmane-abt", "#34d399"),
         encoding="utf-8",
     )
     (ASSETS_DIR / "xmas-tag-demo.svg").write_text(
-        build_tag_svg("LIVE 3D DEMO", "CardioPulse WebGL", "#fbbf24"),
+        build_tag_svg("CARDIOPULSE 3D", "Live WebGL Demo", "#fbbf24"),
         encoding="utf-8",
     )
     (ASSETS_DIR / "xmas-tag-email.svg").write_text(
-        build_tag_svg("DIRECT EMAIL", "Contact Abderrahmane", "#fb7185"),
+        build_tag_svg("EMAIL", "Get in touch", "#fb7185"),
         encoding="utf-8",
     )
     (ASSETS_DIR / "xmas-bye.svg").write_text(build_bye_svg(), encoding="utf-8")
