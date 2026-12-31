@@ -27,6 +27,47 @@ USERNAME = os.environ.get("GH_USERNAME", "abderrahmane-abt")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
+PORTRAIT_28X28 = [
+    "0000000000000000000000000000",
+    "0000006000006430500007070000",
+    "0000670000004431000004570000",
+    "0000000000065445411000070000",
+    "0050000000620000000000040000",
+    "0500000064201000000000010000",
+    "0000066433342100000000007000",
+    "0000640467645775210000000300",
+    "0000420753510034410000000400",
+    "0006442644636743200000000300",
+    "0064765056637767631333000300",
+    "0644437337747766433444200400",
+    "0434434735577766434444000600",
+    "0344444745777774444452001600",
+    "4444454447777764434540001500",
+    "3444455677777764433440004000",
+    "4444455677777764434440016000",
+    "4444445477777744334443450000",
+    "4444445567777642344433000000",
+    "4443213237776334444443360000",
+    "4211100017743344446443310600",
+    "0011100000036446446444330113",
+    "0000000000036644446343410110",
+    "0000000000017574446343501111",
+    "0000000000014767665434101121",
+    "0000000000010675564341002331",
+    "0000000000010157776410113331",
+    "0000000000010113553001113321",
+]
+
+NAME_57X7 = [
+    "001000100000000000000000000010000000000010000111000010000",
+    "001101100000000000000000000000000000000110001000100110000",
+    "001010100111000111001011000110001000100010001001100010000",
+    "001010101000101000101100100010000101000010001010100010000",
+    "001000101000101000101000000010000010000010001100100010000",
+    "001000101000101000101000000010000101000010001000100010000",
+    "001000100111000111001000000111001000100111000111000111000",
+]
+
 FEATURED_GIFTS = [
     {
         "repo": "CardioGuard",
@@ -226,35 +267,198 @@ def fetch_github_stats() -> dict:
         "cur_streak": cur_streak,
         "active_days": active_days or 160,
         "weeks": weeks,
+        "records": records,
         "avatar_b64": avatar_b64,
         "updated_date": dt.datetime.now(dt.timezone.utc).strftime("%b %d, %Y"),
     }
 
 
+def build_whoami_matrix_svg(stats: dict) -> str:
+    # Holiday 8-shade portrait palette (midnight -> mulled crimson -> warm amber -> starlight gold)
+    portrait_shades = [
+        "#0b1629",  # 0: unlit midnight tile
+        "#1d1526",  # 1: deep winter shadow
+        "#4c1d28",  # 2: dark mulled ruby
+        "#881337",  # 3: holiday crimson
+        "#b45309",  # 4: spiced amber
+        "#d97706",  # 5: ornament gold
+        "#fbbf24",  # 6: bright holiday gold
+        "#fef08a",  # 7: starlight cream-gold
+    ]
+
+    # Holiday 5-level contribution palette (midnight -> pine -> emerald -> ruby -> gold)
+    contrib_levels = [
+        "#0b1629",  # 0: empty
+        "#064e3b",  # 1: pine green
+        "#10b981",  # 2: festive emerald
+        "#e11d48",  # 3: ornament ruby
+        "#fbbf24",  # 4: starlight gold
+    ]
+    lit_letter = "#fde047"  # Moorix101 morph target color
+
+    # Build CSS keyframes for each (initial_level 0..4, target 0 or 4)
+    kf_rules = [
+        "text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}",
+        "@keyframes xmpop{0%{opacity:0;transform:scale(.2)}1.93%{opacity:1;transform:scale(1.16)}3.21%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(1)}91%{opacity:0;transform:scale(.2)}100%{opacity:0;transform:scale(.2)}}",
+        "@keyframes xmsweep{0%{transform:translateX(0)}32%{transform:translateX(0)}43%{transform:translateX(920px)}100%{transform:translateX(920px)}}",
+        "@keyframes xmfade{0%{opacity:0;transform:translateY(6px)}3.21%{opacity:1;transform:translateY(0)}88%{opacity:1;transform:translateY(0)}91%{opacity:0;transform:translateY(6px)}100%{opacity:0;transform:translateY(6px)}}",
+        ".xmpop{animation:xmpop 14s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}",
+        ".xmsweep{animation:xmsweep 14s ease-in-out infinite backwards}",
+        ".xmfade{animation:xmfade 14s ease-out infinite backwards}",
+    ]
+    for lv in range(5):
+        c_init = contrib_levels[lv]
+        for tgt, c_end in ((0, contrib_levels[0]), (4, lit_letter)):
+            kf_rules.append(
+                f"@keyframes xmg{lv}{tgt}{{0%{{opacity:0;transform:scale(.3);fill:{c_init}}}"
+                f"1.93%{{opacity:1;transform:scale(1.14)}}3.21%{{opacity:1;transform:scale(1);fill:{c_init}}}"
+                f"15%{{fill:{c_init}}}18.6%{{fill:{c_end}}}88%{{opacity:1;transform:scale(1);fill:{c_end}}}"
+                f"91%{{opacity:0;transform:scale(.3);fill:{c_end}}}100%{{opacity:0;transform:scale(.3);fill:{c_init}}}}}"
+            )
+            kf_rules.append(
+                f".xmg{lv}{tgt}{{animation:xmg{lv}{tgt} 14s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}}"
+            )
+
+    delays_used: set[int] = {10, 60, 70, 73, 80, 83, 85, 86, 89, 92, 95}
+    left_rects = []
+    px0, py0, ptile, ppitch = 36.0, 30.0, 10.2, 12.15
+    for r in range(28):
+        for c in range(28):
+            shade_idx = int(PORTRAIT_28X28[r][c])
+            dist = math.hypot(c - 13.5, r - 13.5)
+            d_step = min(90, max(3, int(3 + dist * 3.8)))
+            delays_used.add(d_step)
+            x = px0 + c * ppitch
+            y = py0 + r * ppitch
+            left_rects.append(
+                f'<rect x="{x:.2f}" y="{y:.2f}" width="{ptile}" height="{ptile}" rx="1.8" '
+                f'fill="{portrait_shades[shade_idx]}" class="xmpop xmd{d_step}"/>'
+            )
+
+    # Build 57x7 contribution level matrix from real daily records
+    recs = stats.get("records") or []
+    needed = 57 * 7
+    lvl_stream = [lv for _, lv, _ in recs[-needed:]]
+    if len(lvl_stream) < needed:
+        lvl_stream = [0] * (needed - len(lvl_stream)) + lvl_stream
+
+    right_rects = []
+    clip_rects = []
+    rx0, ry0, rtile, rpitch = 420.0, 96.0, 10.4, 12.95
+    for col in range(57):
+        for row in range(7):
+            lv = lvl_stream[col * 7 + row]
+            is_name = NAME_57X7[row][col] == "1"
+            tgt = 4 if is_name else 0
+            d_step = min(90, max(4, int(6 + col * 1.4 + row * 0.6)))
+            delays_used.add(d_step)
+            x = rx0 + col * rpitch
+            y = ry0 + row * rpitch
+            base_fill = lit_letter if is_name else contrib_levels[0]
+            right_rects.append(
+                f'<rect x="{x:.2f}" y="{y:.2f}" width="{rtile}" height="{rtile}" rx="2.3" '
+                f'fill="{base_fill}" class="xmg{lv}{tgt} xmd{d_step}"/>'
+            )
+            if is_name:
+                clip_rects.append(
+                    f'<rect x="{x:.2f}" y="{y:.2f}" width="{rtile}" height="{rtile}" rx="2.3"/>'
+                )
+
+    for d in sorted(delays_used):
+        kf_rules.append(f".xmd{d}{{animation-delay:{d * 0.02:.2f}s}}")
+    kf_rules.append("@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+
+    # Legend squares aligned to right edge of 57x7 grid (right edge ~ 1155.5)
+    leg_boxes = []
+    lx_start = 1044.0
+    for i, lcol in enumerate(contrib_levels):
+        d_step = 80 + i * 3
+        leg_boxes.append(
+            f'<rect x="{lx_start + i * 15:.1f}" y="201" width="11.5" height="11.5" rx="2.2" fill="{lcol}" class="xmpop xmd{d_step}"/>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="398" viewBox="0 0 1200 398" role="img" aria-label="Moorix101 - Abderrahmane Aboutalib">
+<style>
+{chr(10).join(kf_rules)}
+</style>
+<defs>
+  <linearGradient id="xmBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#040814"/>
+    <stop offset="55%" stop-color="#081226"/>
+    <stop offset="100%" stop-color="#0d1d35"/>
+  </linearGradient>
+  <linearGradient id="xmTrim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#050a18"/>
+    <stop offset="20%" stop-color="#10b981"/>
+    <stop offset="50%" stop-color="#fbbf24"/>
+    <stop offset="80%" stop-color="#e11d48"/>
+    <stop offset="100%" stop-color="#050a18"/>
+  </linearGradient>
+  <linearGradient id="xmsw" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#fef08a" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.78"/>
+    <stop offset="1" stop-color="#fef08a" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="xmGlowGold" cx="18%" cy="48%" r="36%">
+    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="xmGlowRed" cx="76%" cy="35%" r="40%">
+    <stop offset="0%" stop-color="#e11d48" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="xmnm">{"".join(clip_rects)}</clipPath>
+</defs>
+
+<rect width="1200" height="398" rx="22" fill="url(#xmBg)"/>
+<rect width="1200" height="398" rx="22" fill="url(#xmGlowGold)"/>
+<rect width="1200" height="398" rx="22" fill="url(#xmGlowRed)"/>
+<rect x="1" y="1" width="1198" height="396" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="60" y="1" width="1080" height="2.5" rx="1.2" fill="url(#xmTrim)" opacity="0.85"/>
+
+<g>{"".join(left_rects)}{"".join(right_rects)}</g>
+<g clip-path="url(#xmnm)"><rect x="240" y="92" width="180" height="98" fill="url(#xmsw)" class="xmsweep"/></g>
+
+<text x="420" y="72" font-size="17.5" fill="#94a3b8" class="xmfade xmd10">~/abderrahmane-abt <tspan fill="#fbbf24" font-weight="700">$</tspan> <tspan fill="#f8fafc">whoami</tspan></text>
+
+<text x="1036" y="211" font-size="13" fill="#94a3b8" text-anchor="end" class="xmfade xmd80">Less</text>
+{"".join(leg_boxes)}
+<text x="1125" y="211" font-size="13" fill="#94a3b8" class="xmfade xmd95">More</text>
+
+<text x="420" y="266" font-size="33" font-weight="800" fill="#f8fafc" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" class="xmfade xmd60">Abderrahmane Aboutalib</text>
+<text x="420" y="298" font-size="15" font-weight="700" fill="#6ee7b7" letter-spacing="0.8" class="xmfade xmd70">FULL-STACK · 3D WEB · AI / ML · MOBILE</text>
+
+<path class="xmpop xmd70" d="M429 346c-4.5-5.5-7.2-9-7.2-12.6a7.2 7.2 0 0 1 14.4 0c0 3.6-2.7 7.1-7.2 12.6z" fill="none" stroke="#fb7185" stroke-width="2"/>
+<circle class="xmpop xmd70" cx="429" cy="333.4" r="2.4" fill="#fb7185"/>
+<text x="447" y="342" font-size="18" class="xmfade xmd73"><tspan fill="#cbd5e1">Morocco</tspan><tspan fill="#475569">  ·  </tspan><tspan fill="#fde047">@abderrahmane-abt</tspan></text>
+</svg>
+'''
+
+
 def build_hero_svg(stats: dict) -> str:
     # Deterministic gentle snow particles
     snow_items = []
-    for idx in range(26):
-        sx = 45 + (idx * 47) % 1120
+    for idx in range(30):
+        sx = 40 + (idx * 41) % 1120
         r = 1.3 + (idx % 4) * 0.65
-        dur = 7.0 + (idx % 6) * 1.4
+        dur = 6.8 + (idx % 6) * 1.3
         begin = -(idx * 0.85)
         op = 0.22 + (idx % 4) * 0.12
         snow_items.append(
             f'<circle cx="{sx}" cy="-10" r="{r:.1f}" fill="#e2e8f0" opacity="{op:.2f}">'
-            f'<animate attributeName="cy" from="-12" to="535" dur="{dur:.1f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="cy" from="-12" to="455" dur="{dur:.1f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
             f"</circle>"
         )
 
-    # 7 tiers of real repo names forming the lit evergreen tree centered at cx=870
+    # Centered full-width Lit Repository Commit Tree (cx = 600)
     tree_tiers = [
-        (134, "LuxTorch", "#fde047", 118),
-        (178, "Quizzy  ·  LetsPark", "#7dd3fc", 186),
-        (222, "ForjaVIP  ·  TeleVault", "#6ee7b7", 232),
-        (266, "CardioGuard  ·  ESTSBConnect", "#fda4af", 290),
-        (310, "BlenderxAntigravity  ·  Lost-Found", "#fde047", 344),
-        (354, "3D_Shirt_Configurator  ·  LostFound", "#7dd3fc", 392),
-        (398, "PlantDiseaseDetectionAi  ·  CardioPulse", "#6ee7b7", 446),
+        (118, "LuxTorch", "#fde047", 150),
+        (160, "Quizzy  ·  LetsPark", "#7dd3fc", 240),
+        (202, "ForjaVIP  ·  TeleVault", "#6ee7b7", 320),
+        (244, "CardioGuard  ·  ESTSBConnect", "#fda4af", 405),
+        (286, "BlenderxAntigravity  ·  Lost-Found", "#fde047", 485),
+        (328, "3D_Shirt_Configurator  ·  LostFound", "#7dd3fc", 560),
+        (370, "PlantDiseaseDetectionAi  ·  CardioPulse-ESP32", "#6ee7b7", 650),
     ]
 
     pine_polys = []
@@ -262,56 +466,39 @@ def build_hero_svg(stats: dict) -> str:
     fairy_bulbs = []
     bulb_palette = ["#fde047", "#fb7185", "#34d399", "#38bdf8", "#f472b6"]
 
-    cx = 870
+    cx = 600
     for idx, (ty, label, tcolor, half_span) in enumerate(tree_tiers):
-        top_y = ty - 42
+        top_y = ty - 40
         bot_y = ty + 16
-        hw = half_span * 0.66
-        top_hw = max(20, hw * 0.38)
+        hw = half_span * 0.56
+        top_hw = max(24, hw * 0.40)
         pine_polys.append(
             f'<polygon points="{cx - top_hw:.1f},{top_y} {cx + top_hw:.1f},{top_y} '
             f'{cx + hw:.1f},{bot_y} {cx - hw:.1f},{bot_y}" '
-            f'fill="url(#pineGrad)" stroke="#10b981" stroke-opacity="0.28" stroke-width="1.2"/>'
+            f'fill="url(#pineGrad)" stroke="#10b981" stroke-opacity="0.30" stroke-width="1.3"/>'
         )
-        # Draped garland arc under each tier
-        gx1, gx2 = cx - hw + 10, cx + hw - 10
+        gx1, gx2 = cx - hw + 12, cx + hw - 12
         gy = ty + 8
         pine_polys.append(
-            f'<path d="M{gx1:.1f} {gy - 4:.1f} Q {cx} {gy + 11:.1f} {gx2:.1f} {gy - 4:.1f}" '
-            f'fill="none" stroke="#fbbf24" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 4"/>'
+            f'<path d="M{gx1:.1f} {gy - 4:.1f} Q {cx} {gy + 12:.1f} {gx2:.1f} {gy - 4:.1f}" '
+            f'fill="none" stroke="#fbbf24" stroke-opacity="0.30" stroke-width="1.5" stroke-dasharray="5 5"/>'
         )
         tier_texts.append(
-            f'<text x="{cx}" y="{ty}" fill="{tcolor}" font-size="13.5" font-weight="700" '
-            f'letter-spacing="0.6" filter="url(#softGlow)">{escape(label)}</text>'
+            f'<text x="{cx}" y="{ty}" fill="{tcolor}" font-size="14.5" font-weight="700" '
+            f'letter-spacing="0.8" filter="url(#softGlow)">{escape(label)}</text>'
         )
-        # Left, right, and inner ornament lights
-        for b_i, bx in enumerate([gx1 + 4, gx2 - 4, cx + ((-1) ** idx) * (hw * 0.42)]):
+        for b_i, bx in enumerate([gx1 + 4, gx2 - 4, cx + ((-1) ** idx) * (hw * 0.45)]):
             by = gy - 2 if b_i < 2 else gy + 4
             bc = bulb_palette[(idx * 3 + b_i) % len(bulb_palette)]
-            dur = 1.9 + ((idx + b_i) % 5) * 0.45
+            dur = 1.8 + ((idx + b_i) % 5) * 0.45
             fairy_bulbs.append(
-                f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="4.2" fill="{bc}" filter="url(#softGlow)">'
-                f'<animate attributeName="opacity" values="0.45;1;0.45" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+                f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="4.5" fill="{bc}" filter="url(#softGlow)">'
+                f'<animate attributeName="opacity" values="0.42;1;0.42" dur="{dur:.2f}s" repeatCount="indefinite"/>'
                 f"</circle>"
             )
 
-    avatar_block = ""
-    if stats["avatar_b64"]:
-        avatar_block = (
-            f'<clipPath id="avatarClip"><circle cx="114" cy="112" r="45"/></clipPath>'
-            f'<circle cx="114" cy="112" r="50" fill="none" stroke="url(#goldEmerald)" stroke-width="3"/>'
-            f'<image href="{stats["avatar_b64"]}" x="69" y="67" width="90" height="90" clip-path="url(#avatarClip)"/>'
-        )
-    else:
-        avatar_block = (
-            '<circle cx="114" cy="112" r="48" fill="#0d2238" stroke="url(#goldEmerald)" stroke-width="3"/>'
-            '<text x="114" y="122" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="28" font-weight="800">AA</text>'
-        )
-
-    contribs_fmt = f'{stats["total_contribs"]:,}'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="heroTitle heroDesc">
-  <title id="heroTitle">Abderrahmane Aboutalib - Holiday Commit Tree</title>
-  <desc id="heroDesc">Year on GitHub rendered as an illuminated evergreen tree written in repository names.</desc>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" role="img" aria-labelledby="heroTitle">
+  <title id="heroTitle">Abderrahmane Aboutalib Commit Tree</title>
   <defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#040814"/>
@@ -319,30 +506,24 @@ def build_hero_svg(stats: dict) -> str:
       <stop offset="100%" stop-color="#0d1d35"/>
     </linearGradient>
     <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b3b2e" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#052019" stop-opacity="0.96"/>
+      <stop offset="0%" stop-color="#0b3b2e" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#052019" stop-opacity="0.97"/>
     </linearGradient>
-    <linearGradient id="goldEmerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#fb7185"/>
-    </linearGradient>
-    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#7dd3fc"/>
-    </linearGradient>
-    <radialGradient id="auroraGreen" cx="75%" cy="22%" r="42%">
+    <radialGradient id="auroraGreen" cx="50%" cy="28%" r="45%">
       <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="auroraRed" cx="24%" cy="18%" r="36%">
-      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.14"/>
+    <radialGradient id="auroraRed" cx="22%" cy="22%" r="34%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="auroraGold" cx="78%" cy="24%" r="34%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
-      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
     <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
@@ -351,75 +532,33 @@ def build_hero_svg(stats: dict) -> str:
     </filter>
   </defs>
 
-  <rect width="1200" height="540" rx="24" fill="url(#skyGrad)"/>
-  <rect width="1200" height="540" rx="24" fill="url(#auroraGreen)"/>
-  <rect width="1200" height="540" rx="24" fill="url(#auroraRed)"/>
-  <rect x="1" y="1" width="1198" height="538" rx="23" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="456" rx="22" fill="url(#skyGrad)"/>
+  <rect width="1200" height="456" rx="22" fill="url(#auroraGreen)"/>
+  <rect width="1200" height="456" rx="22" fill="url(#auroraRed)"/>
+  <rect width="1200" height="456" rx="22" fill="url(#auroraGold)"/>
+  <rect x="1" y="1" width="1198" height="454" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <!-- Falling snow -->
   <g>{"".join(snow_items)}</g>
 
-  <!-- Snowy ground ridge -->
-  <path d="M0 492 Q 310 470 610 490 T 1200 482 L 1200 540 L 0 540 Z" fill="#0b192f" opacity="0.9"/>
-  <path d="M560 496 Q 870 468 1165 496" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M0 420 Q 320 396 600 416 T 1200 412 L 1200 456 L 0 456 Z" fill="#0b192f" opacity="0.92"/>
+  <path d="M210 424 Q 600 394 990 424" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2"/>
 
-  <!-- Left Profile Column -->
-  {avatar_block}
-  <circle cx="151" cy="76" r="5" fill="#e11d48"/>
-  <circle cx="159" cy="83" r="4.2" fill="#e11d48"/>
-  <circle cx="148" cy="85" r="4" fill="#10b981"/>
+  <rect x="576" y="388" width="48" height="46" rx="6" fill="#5c3a21" stroke="#78350f" stroke-width="1.5"/>
+  <ellipse cx="600" cy="436" rx="120" ry="11" fill="#e2e8f0" opacity="0.16"/>
 
-  <text x="182" y="108" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">@abderrahmane-abt</text>
-  <text x="182" y="132" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Morocco</text>
-
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <text x="64" y="218" fill="#f8fafc" font-size="44" font-weight="800" letter-spacing="-0.5">Abderrahmane</text>
-    <text x="64" y="268" fill="url(#nameGrad)" font-size="44" font-weight="800" letter-spacing="-0.5">Aboutalib</text>
-  </g>
-
-  <text x="64" y="308" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15.5" font-weight="700" letter-spacing="0.8">FULL-STACK · 3D WEB · AI / ML · MOBILE</text>
-
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#cbd5e1" font-size="15.5">
-    <text x="64" y="348">Building interactive 3D web experiences, applied AI/ML tools,</text>
-    <text x="64" y="372">and cross-platform software across React, Python, and Flutter.</text>
-  </g>
-
-  <!-- Live Year Summary Pill -->
-  <rect x="64" y="404" width="484" height="58" rx="16" fill="#071122" stroke="#1e3a5f" stroke-width="1.3"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
-    <circle cx="88" cy="433" r="4.5" fill="#fbbf24"/>
-    <text x="100" y="438"><tspan fill="#fde68a" font-weight="700">{contribs_fmt}</tspan><tspan fill="#94a3b8"> contribs</tspan></text>
-
-    <circle cx="240" cy="433" r="4.5" fill="#34d399"/>
-    <text x="252" y="438"><tspan fill="#6ee7b7" font-weight="700">{stats["max_streak"]}d</tspan><tspan fill="#94a3b8"> best streak</tspan></text>
-
-    <circle cx="394" cy="433" r="4.5" fill="#fb7185"/>
-    <text x="406" y="438"><tspan fill="#fda4af" font-weight="700">{stats["active_days"]}</tspan><tspan fill="#94a3b8"> active days</tspan></text>
-  </g>
-
-  <!-- Right Column: The Lit Commit Tree -->
-  <!-- Tree Trunk & Base -->
-  <rect x="850" y="420" width="40" height="54" rx="6" fill="#5c3a21" stroke="#78350f" stroke-width="1.5"/>
-  <ellipse cx="870" cy="476" rx="88" ry="11" fill="#e2e8f0" opacity="0.16"/>
-
-  <!-- Pine Layers & Garlands -->
   <g>{"".join(pine_polys)}</g>
-
-  <!-- Ornament Lights -->
   <g>{"".join(fairy_bulbs)}</g>
 
-  <!-- Repository Name Branches -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
     {"".join(tier_texts)}
   </g>
 
-  <!-- Top Golden North Star -->
-  <g transform="translate(870 68)">
+  <g transform="translate(600 54)">
     <circle r="34" fill="url(#starHalo)">
-      <animate attributeName="r" values="28;38;28" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="28;39;28" dur="2.6s" repeatCount="indefinite"/>
     </circle>
     <polygon points="0,-24 5.5,-6.5 24,0 5.5,6.5 0,24 -5.5,6.5 -24,0 -5.5,-6.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/>
-    <polygon points="0,-13 3.5,-3.5 13,0 3.5,3.5 0,13 -3.5,3.5 -13,0 -3.5,-3.5" fill="#ffffff" opacity="0.85"/>
+    <polygon points="0,-13 3.5,-3.5 13,0 3.5,3.5 0,13 -3.5,3.5 -13,0 -3.5,-3.5" fill="#ffffff" opacity="0.88"/>
   </g>
 </svg>
 '''
@@ -809,6 +948,7 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     stats = fetch_github_stats()
 
+    (ASSETS_DIR / "xmas-whoami.svg").write_text(build_whoami_matrix_svg(stats), encoding="utf-8")
     (ASSETS_DIR / "xmas-tree-hero.svg").write_text(build_hero_svg(stats), encoding="utf-8")
     (ASSETS_DIR / "xmas-ornaments.svg").write_text(build_ornaments_svg(stats), encoding="utf-8")
     (ASSETS_DIR / "xmas-under-tree.svg").write_text(

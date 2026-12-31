@@ -1,6 +1,12 @@
 <p align="center">
   <a href="https://github.com/abderrahmane-abt">
-    <img src="./assets/xmas-tree-hero.svg" width="100%" alt="Abderrahmane Aboutalib's year on GitHub as a lit commit tree written in repository names" />
+    <img src="./assets/xmas-whoami.svg" width="100%" alt="Moorix101 - Abderrahmane Aboutalib" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/abderrahmane-abt?tab=repositories">
+    <img src="./assets/xmas-tree-hero.svg" width="100%" alt="Abderrahmane Aboutalib's year on GitHub as a lit commit tree" />
   </a>
 </p>
 

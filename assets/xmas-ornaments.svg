@@ -26,7 +26,7 @@
       <circle cx="180" cy="122" r="65" fill="none" stroke="#fda4af" stroke-opacity="0.18" stroke-width="2">
         <animate attributeName="stroke-opacity" values="0.12;0.38;0.12" dur="2.6s" repeatCount="indefinite"/>
       </circle>
-      <text x="180" y="130" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">1,282</text>
+      <text x="180" y="130" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">1,283</text>
       <text x="180" y="216" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1.6">CONTRIBUTIONS</text>
     </g><g>
       <line x1="460" y1="22" x2="460" y2="62" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.75"/>
