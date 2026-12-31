@@ -1,0 +1,41 @@
+name: Refresh Holiday Commit Tree SVGs
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-holiday-svgs:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow for icon thumbnail optimization
+        run: python -m pip install --quiet pillow
+
+      - name: Regenerate Holiday SVGs from live GitHub stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_christmas_profile.py
+
+      - name: Commit updated SVGs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/xmas-*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh holiday commit tree stats"
+            git push
+          fi

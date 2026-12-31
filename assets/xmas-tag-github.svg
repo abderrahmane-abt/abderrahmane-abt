@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="92" viewBox="0 0 380 92" role="img" aria-label="GITHUB REPOS">
+  <defs>
+    <linearGradient id="tBg_GITH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0d1d38"/>
+    </linearGradient>
+  </defs>
+  <path d="M 38 8 L 360 8 Q 374 8 374 22 L 374 70 Q 374 84 360 84 L 38 84 L 10 46 Z"
+        fill="url(#tBg_GITH)" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="38" cy="46" r="7" fill="#040814" stroke="#fbbf24" stroke-width="2.2"/>
+  <path d="M 2 46 Q 18 36 31 46" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="66" y="42" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" letter-spacing="1.2">GITHUB REPOS</text>
+  <text x="66" y="64" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">@abderrahmane-abt</text>
+</svg>

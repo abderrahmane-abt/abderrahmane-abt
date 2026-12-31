@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" role="img" aria-labelledby="byeTitle">
+  <title id="byeTitle">Happy Holidays and Thanks for Visiting</title>
+  <defs>
+    <linearGradient id="byeBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050a18"/>
+      <stop offset="50%" stop-color="#0c1a32"/>
+      <stop offset="100%" stop-color="#050a18"/>
+    </linearGradient>
+    <linearGradient id="pulseLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="118" rx="22" fill="url(#byeBg)"/>
+  <rect x="1" y="1" width="1198" height="116" rx="21" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <path d="M55 58 H 255 l 18 -18 l 26 36 l 18 -18 H 1145" fill="none" stroke="url(#pulseLine)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200">
+    <animate attributeName="stroke-dashoffset" values="1200;0;0" keyTimes="0;0.65;1" dur="4.2s" repeatCount="indefinite"/>
+  </path>
+
+  <rect x="275" y="22" width="650" height="74" rx="16" fill="#071326" stroke="#1e293b" stroke-width="1"/>
+  <text x="600" y="54" text-anchor="middle" fill="#fef08a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17.5" font-weight="800" letter-spacing="2">HAPPY HOLIDAYS · THANKS FOR VISITING</text>
+  <text x="600" y="79" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2">ABDERRAHMANE ABOUTALIB · 100% SELF-HOSTED OPEN SVG SUITE</text>
+</svg>
